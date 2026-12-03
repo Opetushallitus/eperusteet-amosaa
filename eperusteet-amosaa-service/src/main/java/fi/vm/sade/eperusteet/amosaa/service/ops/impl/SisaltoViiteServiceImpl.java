@@ -476,9 +476,6 @@ public class SisaltoViiteServiceImpl extends AbstractLockService<SisaltoViiteCtx
         }
 
         repository.lock(viite.getRoot());
-        if (lockMgr.getLock(viiteId) != null) {
-            lockMgr.ensureLockedByAuthenticatedUser(viiteId);
-        }
 
         if (ops.getTyyppi() != OpsTyyppi.POHJA) {
             uusi.setLiikkumaton(viite.isLiikkumaton());

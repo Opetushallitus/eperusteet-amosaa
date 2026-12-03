@@ -3,6 +3,7 @@ package fi.vm.sade.eperusteet.amosaa.resource.config;
 import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 
 import fi.vm.sade.eperusteet.amosaa.service.exception.BusinessRuleViolationException;
+import fi.vm.sade.eperusteet.amosaa.service.exception.LockingException;
 import fi.vm.sade.eperusteet.amosaa.service.exception.NotExistsException;
 import fi.vm.sade.eperusteet.amosaa.service.exception.ServiceException;
 import fi.vm.sade.eperusteet.amosaa.service.exception.ValidointiException;
@@ -165,6 +166,10 @@ public class ExceptionHandlingConfig extends ResponseEntityExceptionHandler {
           } else if (ex instanceof BusinessRuleViolationException) {
             suppresstrace = true;
             map.put("syy", ex.getLocalizedMessage());
+        } else if (ex instanceof LockingException) {
+            suppresstrace = true;
+            map.put("syy", ex.getLocalizedMessage());
+            map.put("avain", "server-lukitus");
         } else if (ex instanceof ServiceException) {
             map.put("syy", "jarjestelmavirhe-ohje");
         } else if (ex instanceof IllegalArgumentException) {
