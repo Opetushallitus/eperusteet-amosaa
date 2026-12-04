@@ -54,6 +54,7 @@ public class EperusteetClientMock implements EperusteetClient {
         perusteet.add(openFakeData("/perusteet/lukutaitokoulutusPeruste.json"));
         perusteet.add(openFakeData("/perusteet/amosaaPeruste.json"));
         perusteet.add(openFakeData("/perusteet/tuvaPeruste.json"));
+        perusteet.add(openFakeData("/perusteet/telmaValmentavaPeruste.json"));
         perusteet.add(openFakeData("/perusteet/vstPeruste.json"));
         perusteet.add(openFakeData("/perusteet/amosaaPeruste2.json"));
         perusteet.add(openFakeData("/perusteet/amosaayhteinenPeruste.json"));
