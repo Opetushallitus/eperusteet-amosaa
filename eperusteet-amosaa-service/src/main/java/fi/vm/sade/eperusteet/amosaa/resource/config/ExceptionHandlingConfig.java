@@ -168,7 +168,7 @@ public class ExceptionHandlingConfig extends ResponseEntityExceptionHandler {
             map.put("syy", ex.getLocalizedMessage());
         } else if (ex instanceof LockingException) {
             suppresstrace = true;
-            map.put("syy", ex.getLocalizedMessage());
+            map.put("syy", "toinen-kayttaja-muokkaa-sivua");
             map.put("avain", "server-lukitus");
         } else if (ex instanceof ServiceException) {
             map.put("syy", "jarjestelmavirhe-ohje");
