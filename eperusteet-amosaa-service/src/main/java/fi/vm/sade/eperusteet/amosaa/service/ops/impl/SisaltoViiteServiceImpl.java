@@ -476,7 +476,9 @@ public class SisaltoViiteServiceImpl extends AbstractLockService<SisaltoViiteCtx
         }
 
         repository.lock(viite.getRoot());
-        lockMgr.lock(viite.getTekstiKappale().getId());
+        if (lockMgr.getLock(viiteId) != null) {
+            lockMgr.ensureLockedByAuthenticatedUser(viiteId);
+        }
 
         if (ops.getTyyppi() != OpsTyyppi.POHJA) {
             uusi.setLiikkumaton(viite.isLiikkumaton());
@@ -516,7 +518,7 @@ public class SisaltoViiteServiceImpl extends AbstractLockService<SisaltoViiteCtx
         }
 
         repository.setRevisioKommentti(uusi.getKommentti());
-        updateTekstiKappale(opsId, viite, uusi.getTekstiKappale(), false);
+        updateTekstiKappale(opsId, viite, uusi.getTekstiKappale());
         viite.setValmis(uusi.isValmis());
         viite.setVersio((viite.getVersio() != null ? viite.getVersio() : 0) + 1);
         repository.save(viite);
@@ -680,15 +682,9 @@ public class SisaltoViiteServiceImpl extends AbstractLockService<SisaltoViiteCtx
         }
     }
 
-    private void updateTekstiKappale(Long opsId, SisaltoViite viite, TekstiKappaleDto uusiTekstiKappale, boolean requireLock) {
+    private void updateTekstiKappale(Long opsId, SisaltoViite viite, TekstiKappaleDto uusiTekstiKappale) {
         if (uusiTekstiKappale != null) {
             if (Objects.equals(opsId, viite.getOwner().getId())) {
-                if (viite.getTekstiKappale() != null) {
-                    final Long tid = viite.getTekstiKappale().getId();
-                    if (requireLock || lockMgr.getLock(tid) != null) {
-                        lockMgr.ensureLockedByAuthenticatedUser(tid);
-                    }
-                }
                 tekstiKappaleService.update(opsId, uusiTekstiKappale);
             } else {
                 throw new BusinessRuleViolationException("Lainattua tekstikappaletta ei voida muokata");
