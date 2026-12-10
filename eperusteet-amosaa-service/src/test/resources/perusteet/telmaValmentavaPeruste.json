@@ -89,7 +89,7 @@
             },
             "laajuusMinimi": 1,
             "laajuusMaksimi": 5,
-            "koulutusOsanKoulutustyyppi": "tutkintokoulutukseenvalmentava",
+            "koulutusOsanKoulutustyyppi": "telma",
             "koulutusOsanTyyppi": "yhteinen",
             "kuvaus": {
               "_id": "79973",
@@ -102,6 +102,13 @@
                 "_id": "79975",
                 "_tunniste": "c83753f3-a0f8-4a95-b881-243c9a3e86e5",
                 "fi": "tavoite1"
+              }
+            ],
+            "tavoiteryhmat": [
+              {
+                "id": 123,
+                "otsikko": { "fi": "Ryhmä" },
+                "tavoitteet": [{ "fi": "Ryhmitelty tavoite" }]
               }
             ],
             "keskeinenSisalto": {
