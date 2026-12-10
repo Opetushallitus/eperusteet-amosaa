@@ -74,6 +74,12 @@ public class TelmaValmentavaOpsitIT extends AbstractIntegrationTest {
             ops.setKoulutustyyppi(KoulutusTyyppi.TELMA_VALMENTAVA);
         });
         assertThat(pohjaOps.getPeruste().getKoulutustyyppi()).isEqualTo(KoulutusTyyppi.TELMA_VALMENTAVA);
+        fi.vm.sade.eperusteet.amosaa.dto.peruste.KoulutuksenOsaDto perusteenOsa =
+                (fi.vm.sade.eperusteet.amosaa.dto.peruste.KoulutuksenOsaDto) eperusteetService.getPerusteenOsa(pohjaOps.getPeruste().getId(), 76241L);
+        assertThat(perusteenOsa.getTavoiteryhmat()).hasSize(1);
+        assertThat(perusteenOsa.getTavoiteryhmat().get(0).getOtsikko().get(Kieli.FI)).isEqualTo("Ryhmä");
+        assertThat(perusteenOsa.getTavoiteryhmat().get(0).getTavoitteet().get(0).get(Kieli.FI)).isEqualTo("Ryhmitelty tavoite");
+        assertThat(new ObjectMapper().valueToTree(perusteenOsa).at("/tavoiteryhmat/0/otsikko/fi").asText()).isEqualTo("Ryhmä");
         List<SisaltoviiteLaajaDto> sisaltoviitteet = sisaltoViiteService.getSisaltoViitteet(pohjaOps.getKoulutustoimija().getId(), pohjaOps.getId(), SisaltoviiteLaajaDto.class);
 
         assertThat(sisaltoviitteet).hasSize(9);
@@ -195,7 +201,7 @@ public class TelmaValmentavaOpsitIT extends AbstractIntegrationTest {
         assertThat(koulutuksenosa.getKuvaus().get(Kieli.FI)).isEqualTo(LokalisoituTekstiDto.of("<p>kuvausteksti</p>").get(Kieli.FI));
         assertThat(koulutuksenosa.getLaajuusMinimi()).isEqualTo(1);
         assertThat(koulutuksenosa.getLaajuusMaksimi()).isEqualTo(5);
-        assertThat(koulutuksenosa.getKoulutusOsanKoulutustyyppi()).isEqualTo(KoulutusOsanKoulutustyyppi.TUTKINTOKOULUTUKSEENVALMENTAVA);
+        assertThat(koulutuksenosa.getKoulutusOsanKoulutustyyppi()).isEqualTo(KoulutusOsanKoulutustyyppi.TELMA);
         assertThat(koulutuksenosa.getKoulutusOsanTyyppi()).isEqualTo(KoulutusOsanTyyppi.YHTEINEN);
         assertThat(koulutuksenosa.getTavoitteet()).hasSize(1);
         assertThat(koulutuksenosa.getTavoitteet()).extracting("tekstit")
