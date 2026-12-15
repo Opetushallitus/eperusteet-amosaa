@@ -1167,7 +1167,7 @@
           },
           "koulutusOsanKoulutustyyppi" : {
             "type" : "string",
-            "enum" : [ "TUTKINTOKOULUTUKSEENVALMENTAVA", "PERUSOPETUS", "LUKIOKOULUTUS", "AMMATILLINENKOULUTUS" ]
+            "enum" : [ "TUTKINTOKOULUTUKSEENVALMENTAVA", "TELMA", "PERUSOPETUS", "LUKIOKOULUTUS", "AMMATILLINENKOULUTUS" ]
           },
           "koulutusOsanTyyppi" : {
             "type" : "string",

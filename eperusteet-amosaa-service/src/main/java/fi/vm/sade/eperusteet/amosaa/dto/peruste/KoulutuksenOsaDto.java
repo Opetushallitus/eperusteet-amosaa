@@ -25,6 +25,7 @@ public class KoulutuksenOsaDto extends PerusteenOsaDto.Laaja {
     private KoulutusOsanTyyppi koulutusOsanTyyppi;
     private LokalisoituTekstiDto kuvaus;
     private List<LokalisoituTekstiDto> tavoitteet;
+    private List<KoulutuksenOsaTavoiteRyhmaDto> tavoiteryhmat;
     private LokalisoituTekstiDto keskeinenSisalto;
     private LokalisoituTekstiDto laajaAlaisenOsaamisenKuvaus;
     private LokalisoituTekstiDto arvioinninKuvaus;
